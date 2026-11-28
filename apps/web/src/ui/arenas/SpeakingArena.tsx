@@ -117,11 +117,10 @@ export function SpeakingArena(): JSX.Element {
                 speechOutRef.current?.stop();
               }
             }}
-            className={`px-3 py-1 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${
-              voiceOutputEnabled
-                ? 'bg-teal-950 border-teal-400 text-teal-200'
-                : 'bg-slate-950 border-slate-800 text-slate-400'
-            }`}
+            className={`px-3 py-1 rounded-lg border text-xs font-semibold cursor-pointer transition-colors ${voiceOutputEnabled
+              ? 'bg-teal-950 border-teal-400 text-teal-200'
+              : 'bg-slate-950 border-slate-800 text-slate-400'
+              }`}
           >
             {voiceOutputEnabled ? '🔊 Voice On' : '🔇 Voice Off'}
           </button>
@@ -135,11 +134,10 @@ export function SpeakingArena(): JSX.Element {
                 onClick={() => {
                   setPart(p);
                 }}
-                className={`px-3 py-1 rounded text-xs font-bold transition-colors cursor-pointer ${
-                  part === p
-                    ? 'bg-teal-600 text-white shadow'
-                    : 'text-slate-400 hover:text-slate-200'
-                }`}
+                className={`px-3 py-1 rounded text-xs font-bold transition-colors cursor-pointer ${part === p
+                  ? 'bg-teal-600 text-white shadow'
+                  : 'text-slate-400 hover:text-slate-200'
+                  }`}
               >
                 {p === 'part1' ? 'Part 1 (Intro)' : p === 'part2' ? 'Part 2 (Cue)' : 'Part 3 (Discussion)'}
               </button>
@@ -153,19 +151,17 @@ export function SpeakingArena(): JSX.Element {
         {speakingDialogue.map((msg, idx) => (
           <div
             key={String(idx)}
-            className={`flex flex-col max-w-[85%] ${
-              msg.role === 'candidate' ? 'self-end items-end' : 'self-start items-start'
-            }`}
+            className={`flex flex-col max-w-[85%] ${msg.role === 'candidate' ? 'self-end items-end' : 'self-start items-start'
+              }`}
           >
             <span className="text-[10px] uppercase font-bold text-slate-400 mb-1">
               {msg.role === 'candidate' ? 'You (Scholar)' : 'Examiner Guardian'}
             </span>
             <div
-              className={`p-3 rounded-xl text-sm leading-relaxed shadow ${
-                msg.role === 'candidate'
-                  ? 'bg-teal-900/80 border border-teal-500/50 text-teal-100 rounded-br-none'
-                  : 'bg-slate-800/90 border border-slate-700 text-slate-100 rounded-bl-none'
-              }`}
+              className={`p-3 rounded-xl text-sm leading-relaxed shadow ${msg.role === 'candidate'
+                ? 'bg-teal-900/80 border border-teal-500/50 text-teal-100 rounded-br-none'
+                : 'bg-slate-800/90 border border-slate-700 text-slate-100 rounded-bl-none'
+                }`}
             >
               {msg.text}
             </div>
@@ -236,11 +232,10 @@ export function SpeakingArena(): JSX.Element {
           <button
             type="button"
             onClick={handleToggleRecording}
-            className={`px-3 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2 cursor-pointer ${
-              isRecording
-                ? 'bg-rose-600 hover:bg-rose-500 text-white animate-pulse shadow-rose-600/50'
-                : 'bg-teal-600 hover:bg-teal-500 text-white'
-            }`}
+            className={`px-3 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md flex items-center gap-2 cursor-pointer ${isRecording
+              ? 'bg-rose-600 hover:bg-rose-500 text-white animate-pulse shadow-rose-600/50'
+              : 'bg-teal-600 hover:bg-teal-500 text-white'
+              }`}
             title={isRecording ? 'Click to pause mic' : 'Click to speak'}
           >
             {isRecording ? '🎙️ Listening...' : '🎤 Speak'}
@@ -265,11 +260,10 @@ export function SpeakingArena(): JSX.Element {
             onClick={() => {
               void handleSendTurn();
             }}
-            className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md ${
-              candidateText.trim().length < 5 || isGrading
-                ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
-                : 'bg-teal-500 hover:bg-teal-400 text-slate-950 shadow-teal-500/20 cursor-pointer'
-            }`}
+            className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all shadow-md ${candidateText.trim().length < 5 || isGrading
+              ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
+              : 'bg-teal-500 hover:bg-teal-400 text-slate-950 shadow-teal-500/20 cursor-pointer'
+              }`}
           >
             {isGrading ? 'Processing...' : 'Send Turn'}
           </button>

@@ -116,11 +116,10 @@ export function ListeningAudioPlayer({
             onClick={handleTogglePlay}
             aria-label={isPlaying ? 'Pause Audio Broadcast' : 'Play Audio Broadcast'}
             title={isPlaying ? 'Pause Audio Broadcast' : 'Play Audio Broadcast'}
-            className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm transition-colors cursor-pointer ${
-              isPlaying
-                ? 'bg-amber-600 hover:bg-amber-500 text-white'
-                : 'bg-sky-600 hover:bg-sky-500 text-white'
-            }`}
+            className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm transition-colors cursor-pointer ${isPlaying
+              ? 'bg-amber-600 hover:bg-amber-500 text-white'
+              : 'bg-sky-600 hover:bg-sky-500 text-white'
+              }`}
           >
             {isPlaying ? '⏸' : '▶'}
           </button>
@@ -139,9 +138,8 @@ export function ListeningAudioPlayer({
               onClick={() => {
                 handleSpeedChange(s);
               }}
-              className={`px-2 py-0.5 rounded text-[11px] font-bold transition-colors cursor-pointer ${
-                speed === s ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
-              }`}
+              className={`px-2 py-0.5 rounded text-[11px] font-bold transition-colors cursor-pointer ${speed === s ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
             >
               {`${String(s)}x`}
             </button>

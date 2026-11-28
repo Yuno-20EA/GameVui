@@ -72,24 +72,22 @@ export function WritingArena(): JSX.Element {
           {/* Word Count Meter */}
           <div
             data-testid="writing-word-counter"
-            className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors ${
-              isWordTargetMet
-                ? 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300'
-                : wordCount >= 150
-                  ? 'bg-amber-950/80 border-amber-500/60 text-amber-300'
-                  : 'bg-rose-950/80 border-rose-500/60 text-rose-300'
-            }`}
+            className={`px-3 py-1.5 rounded-lg border text-xs font-bold transition-colors ${isWordTargetMet
+              ? 'bg-emerald-950/80 border-emerald-500/60 text-emerald-300'
+              : wordCount >= 150
+                ? 'bg-amber-950/80 border-amber-500/60 text-amber-300'
+                : 'bg-rose-950/80 border-rose-500/60 text-rose-300'
+              }`}
           >
             {`${String(wordCount)} / 250 Words${isWordTargetMet ? ' ✓' : ''}`}
           </div>
 
           {/* Combat Timer */}
           <div
-            className={`px-3 py-1.5 rounded-lg border text-xs font-mono font-bold ${
-              secondsRemaining < 300
-                ? 'bg-rose-950/90 border-rose-500 text-rose-300 animate-pulse'
-                : 'bg-slate-800 border-slate-700 text-slate-300'
-            }`}
+            className={`px-3 py-1.5 rounded-lg border text-xs font-mono font-bold ${secondsRemaining < 300
+              ? 'bg-rose-950/90 border-rose-500 text-rose-300 animate-pulse'
+              : 'bg-slate-800 border-slate-700 text-slate-300'
+              }`}
           >
             {`⏱ ${timeDisplay}`}
           </div>
@@ -205,11 +203,10 @@ export function WritingArena(): JSX.Element {
               onClick={() => {
                 void handleSubmit();
               }}
-              className={`px-6 py-2.5 rounded-lg font-bold text-sm transition-all shadow-lg flex items-center gap-2 ${
-                wordCount < 20 || isGrading
-                  ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
-                  : 'bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 shadow-amber-500/20 cursor-pointer'
-              }`}
+              className={`px-6 py-2.5 rounded-lg font-bold text-sm transition-all shadow-lg flex items-center gap-2 ${wordCount < 20 || isGrading
+                ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-slate-700'
+                : 'bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-500 hover:to-amber-400 text-slate-950 shadow-amber-500/20 cursor-pointer'
+                }`}
             >
               {isGrading ? (
                 <>

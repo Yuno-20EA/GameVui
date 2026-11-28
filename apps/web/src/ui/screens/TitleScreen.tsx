@@ -18,25 +18,25 @@ const HEROES: readonly {
   readonly title: string;
   readonly perk: string;
 }[] = [
-  {
-    id: 'lexi',
-    name: 'Lexi',
-    title: 'The Scribe',
-    perk: 'Reading Specialist — Highlights lexical & syntactic anchors',
-  },
-  {
-    id: 'veritus',
-    name: 'Veritus',
-    title: 'The Inquisitor',
-    perk: 'Truth Seeker — Bonus focus for TFNG & Inference trials',
-  },
-  {
-    id: 'echo',
-    name: 'Echo',
-    title: 'The Chronicler',
-    perk: 'Listening Specialist — Acoustic shield & Map Labeling',
-  },
-];
+    {
+      id: 'lexi',
+      name: 'Lexi',
+      title: 'The Scribe',
+      perk: 'Reading Specialist — Highlights lexical & syntactic anchors',
+    },
+    {
+      id: 'veritus',
+      name: 'Veritus',
+      title: 'The Inquisitor',
+      perk: 'Truth Seeker — Bonus focus for TFNG & Inference trials',
+    },
+    {
+      id: 'echo',
+      name: 'Echo',
+      title: 'The Chronicler',
+      perk: 'Listening Specialist — Acoustic shield & Map Labeling',
+    },
+  ];
 
 function mergeQuestCatalog(
   builtIn: readonly ValidatedBuiltInQuest[],
@@ -133,9 +133,8 @@ export function TitleScreen(): JSX.Element | null {
                 onClick={() => {
                   setMode('exam');
                 }}
-                className={`px-3 py-1.5 rounded-md font-semibold cursor-pointer ${
-                  mode === 'exam' ? 'bg-cyan-600 text-white' : 'text-slate-400'
-                }`}
+                className={`px-3 py-1.5 rounded-md font-semibold cursor-pointer ${mode === 'exam' ? 'bg-cyan-600 text-white' : 'text-slate-400'
+                  }`}
               >
                 Exam Mode (HP)
               </button>
@@ -144,9 +143,8 @@ export function TitleScreen(): JSX.Element | null {
                 onClick={() => {
                   setMode('practice');
                 }}
-                className={`px-3 py-1.5 rounded-md font-semibold cursor-pointer ${
-                  mode === 'practice' ? 'bg-emerald-600 text-white' : 'text-slate-400'
-                }`}
+                className={`px-3 py-1.5 rounded-md font-semibold cursor-pointer ${mode === 'practice' ? 'bg-emerald-600 text-white' : 'text-slate-400'
+                  }`}
               >
                 Practice (∞)
               </button>
@@ -180,11 +178,10 @@ export function TitleScreen(): JSX.Element | null {
                   onClick={() => {
                     selectHero(hero.id);
                   }}
-                  className={`text-left p-4 rounded-xl border transition cursor-pointer ${
-                    active
-                      ? 'border-cyan-400 bg-cyan-950/50 shadow-[0_0_20px_rgba(56,189,248,0.2)]'
-                      : 'border-slate-800 bg-slate-900/80 hover:border-slate-600'
-                  }`}
+                  className={`text-left p-4 rounded-xl border transition cursor-pointer ${active
+                    ? 'border-cyan-400 bg-cyan-950/50 shadow-[0_0_20px_rgba(56,189,248,0.2)]'
+                    : 'border-slate-800 bg-slate-900/80 hover:border-slate-600'
+                    }`}
                 >
                   <div className="font-bold text-slate-100">
                     {hero.name} — <span className="text-cyan-300">{hero.title}</span>

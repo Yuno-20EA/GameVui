@@ -178,5 +178,5 @@ export class NoopSttAdapter implements SttAdapter {
     }
     onError('Speech recognition is unavailable in offline test mode.');
   }
-  public stopListening(): void {}
+  public stopListening(): void { }
 }
