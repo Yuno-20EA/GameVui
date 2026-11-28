@@ -1,0 +1,34 @@
+{
+  "corpusId": "LISTENING_B45_001",
+  "skill": "listening",
+  "targetBand": 4.5,
+  "sourceHash": "19b1a49b3e61972cafa5d7054d2cf68fbc7ce531865c10ab82b393cc7a46b1c0",
+  "source": {
+    "title": "Campus Central Library Orientation Guide",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "targetBand": 4.5,
+    "title": "Campus Central Library Orientation Guide",
+    "sourceText": "Welcome new students to the Campus Central Library. The main lending desk is located immediately to your right upon passing through the security turnstiles. Automated book return machines operate twenty-four hours a day along the western courtyard wall.",
+    "sourceHash": "19b1a49b3e61972cafa5d7054d2cf68fbc7ce531865c10ab82b393cc7a46b1c0",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Where is the main lending desk situated? (Max 3 words)",
+        "type": "short_answer",
+        "maxWords": 3,
+        "answer": "to your right",
+        "evidence": {
+          "ref": "Audio Transcript",
+          "exactQuote": "The main lending desk is located immediately to your right",
+          "start": 52,
+          "end": 110
+        }
+      }
+    ]
+  }
+}

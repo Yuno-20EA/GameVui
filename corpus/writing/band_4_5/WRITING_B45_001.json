@@ -1,0 +1,33 @@
+{
+  "corpusId": "WRITING_B45_001",
+  "skill": "writing",
+  "targetBand": 4.5,
+  "sourceHash": "ff58fdc038ffb44c4858922bcff5b0d530d20613a4f93f92ea712e53a6275bbb",
+  "source": {
+    "title": "Public Transport Subsidies vs Road Expansions",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "writing",
+    "targetBand": 4.5,
+    "title": "Public Transport Subsidies vs Road Expansions",
+    "sourceText": "Some people believe that municipal governments should invest money in subsidizing public buses and trains to reduce traffic congestion. Other people argue that expanding city roads and highways is more effective. Discuss both views and give your opinion.",
+    "sourceHash": "ff58fdc038ffb44c4858922bcff5b0d530d20613a4f93f92ea712e53a6275bbb",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The prompt asks candidates to discuss both views and state their opinion.",
+        "type": "tfng",
+        "answer": "TRUE",
+        "evidence": {
+          "ref": "Writing Prompt",
+          "exactQuote": "Discuss both views and give your opinion",
+          "start": 213,
+          "end": 253
+        }
+      }
+    ]
+  }
+}

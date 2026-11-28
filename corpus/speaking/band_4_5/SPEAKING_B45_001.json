@@ -1,0 +1,34 @@
+{
+  "corpusId": "SPEAKING_B45_001",
+  "skill": "speaking",
+  "targetBand": 4.5,
+  "sourceHash": "691d3ef5694b884d5b8358a8cabe2701ec0d5a6291a11a05b885fe3989976ac4",
+  "source": {
+    "title": "Hometown Features and Daily Habits",
+    "publisher": "IELTS Quest Curated Speaking Cue Card",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "speaking",
+    "targetBand": 4.5,
+    "title": "Hometown Features and Daily Habits",
+    "sourceText": "Describe your hometown and how it has changed in recent years. You should talk about: where your hometown is situated, what people usually do there, what changes have occurred, and explain whether you prefer living there or in another place.",
+    "sourceHash": "691d3ef5694b884d5b8358a8cabe2701ec0d5a6291a11a05b885fe3989976ac4",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What place does this cue card ask you to describe? (Max 2 words)",
+        "type": "short_answer",
+        "maxWords": 2,
+        "answer": "your hometown",
+        "evidence": {
+          "ref": "Speaking Prompt",
+          "exactQuote": "Describe your hometown and how it has changed in recent years",
+          "start": 0,
+          "end": 61
+        }
+      }
+    ]
+  }
+}

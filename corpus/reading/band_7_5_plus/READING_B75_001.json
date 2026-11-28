@@ -1,0 +1,46 @@
+{
+  "corpusId": "READING_B75_001",
+  "skill": "reading",
+  "targetBand": 7.5,
+  "sourceHash": "3ab663c443a3cec0feebca4d025a82e86527076bd57816a480aac54b794564cd",
+  "source": {
+    "title": "Neuromorphic Architecture and Local Synaptic Plasticity",
+    "publisher": "IELTS Quest Curated Open Educational Resource",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "reading",
+    "targetBand": 7.5,
+    "title": "Neuromorphic Architecture and Local Synaptic Plasticity",
+    "sourceText": "Conventional von Neumann computing systems experience severe memory bandwidth bottlenecks when running large neural workloads. By contrast, biological neocortices unify processing and localized synaptic storage. Event-driven neuromorphic chips implement local plasticity rules directly at nanoscale junctions, reducing energy expenditure during parallel sensory processing.",
+    "sourceHash": "3ab663c443a3cec0feebca4d025a82e86527076bd57816a480aac54b794564cd",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Biological neocortices unify processing and localized _____ storage.",
+        "type": "gap_fill",
+        "maxWords": 1,
+        "answer": "synaptic",
+        "evidence": {
+          "ref": "Paragraph 1",
+          "exactQuote": "biological neocortices unify processing and localized synaptic storage",
+          "start": 140,
+          "end": 210
+        }
+      },
+      {
+        "id": "q2",
+        "prompt": "Conventional von Neumann systems avoid memory bandwidth bottlenecks.",
+        "type": "tfng",
+        "answer": "FALSE",
+        "evidence": {
+          "ref": "Paragraph 1",
+          "exactQuote": "Conventional von Neumann computing systems experience severe memory bandwidth bottlenecks",
+          "start": 0,
+          "end": 89
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "READING_B45_001",
+    "publisher": "PLOS ONE Open Access Adaptation (Inspired by Francis et al., 2011)",
+    "license": "CC-BY 4.0",
+    "doi": "10.1371/journal.pone.0027052",
+    "sourceUrl": "https://doi.org/10.1371/journal.pone.0027052"
+  },
+  {
+    "id": "READING_B55_001",
+    "publisher": "IELTS Quest Curated Open Educational Resource",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "READING_B65_001",
+    "publisher": "PLOS ONE (Mullette-Gillman et al., 2015)",
+    "license": "CC-BY 4.0",
+    "doi": "10.1371/journal.pone.0132022",
+    "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0132022"
+  },
+  {
+    "id": "READING_B75_001",
+    "publisher": "IELTS Quest Curated Open Educational Resource",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "LISTENING_B45_001",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "LISTENING_B55_001",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "LISTENING_B65_001",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "LISTENING_B75_001",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "WRITING_B45_001",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "WRITING_B55_001",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "WRITING_B65_001",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "WRITING_B75_001",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "SPEAKING_B45_001",
+    "publisher": "IELTS Quest Curated Speaking Cue Card",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "SPEAKING_B55_001",
+    "publisher": "IELTS Quest Curated Speaking Cue Card",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "SPEAKING_B65_001",
+    "publisher": "IELTS Quest Curated Speaking Discussion",
+    "license": "CC0-1.0"
+  },
+  {
+    "id": "SPEAKING_B75_001",
+    "publisher": "IELTS Quest Curated Speaking Discussion",
+    "license": "CC0-1.0"
+  }
+]

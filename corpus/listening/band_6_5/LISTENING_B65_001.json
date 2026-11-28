@@ -1,0 +1,34 @@
+{
+  "corpusId": "LISTENING_B65_001",
+  "skill": "listening",
+  "targetBand": 6.5,
+  "sourceHash": "3ac2ef1ab5684af9aaf7df27c4917076507d2da730e882e4dcc8564335bc6328",
+  "source": {
+    "title": "Marine Microplastics Field Research Seminar",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "targetBand": 6.5,
+    "title": "Marine Microplastics Field Research Seminar",
+    "sourceText": "In our coastal survey, particulate polymers under five millimeters were retrieved using specialized neuston manta nets. High-density polyethylene fragments accounted for over sixty percent of sampled particles in the estuarine mixing zone.",
+    "sourceHash": "3ac2ef1ab5684af9aaf7df27c4917076507d2da730e882e4dcc8564335bc6328",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Microplastic samples were collected using neuston _____ nets.",
+        "type": "gap_fill",
+        "maxWords": 1,
+        "answer": "manta",
+        "evidence": {
+          "ref": "Audio Transcript",
+          "exactQuote": "particulate polymers under five millimeters were retrieved using specialized neuston manta nets",
+          "start": 23,
+          "end": 118
+        }
+      }
+    ]
+  }
+}

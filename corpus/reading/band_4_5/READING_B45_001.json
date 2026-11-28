@@ -1,0 +1,48 @@
+{
+  "corpusId": "READING_B45_001",
+  "skill": "reading",
+  "targetBand": 4.5,
+  "sourceHash": "7d28be620f2f942cd74fbebafdf27fe0284fe56f91a8f2b65558dcb891b6adc1",
+  "source": {
+    "title": "How Urban Birds Adapt to City Noise",
+    "publisher": "PLOS ONE Open Access Adaptation (Inspired by Francis et al., 2011)",
+    "license": "CC-BY 4.0",
+    "doi": "10.1371/journal.pone.0027052",
+    "sourceUrl": "https://doi.org/10.1371/journal.pone.0027052"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "reading",
+    "targetBand": 4.5,
+    "title": "How Urban Birds Adapt to City Noise",
+    "sourceText": "Modern cities are filled with low-frequency mechanical sounds from traffic and industrial sites. Field studies show that ambient noise acts as an environmental filter across avian communities. Bird species with low-frequency vocalizations often leave noisy habitats because traffic masks their calls, whereas birds that produce higher-frequency songs continue to persist near busy streets. Public parks and tree corridors help shelter resilient bird populations.",
+    "sourceHash": "7d28be620f2f942cd74fbebafdf27fe0284fe56f91a8f2b65558dcb891b6adc1",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Birds with higher-frequency songs struggle to survive near busy streets.",
+        "type": "tfng",
+        "answer": "FALSE",
+        "evidence": {
+          "ref": "Section 1",
+          "exactQuote": "birds that produce higher-frequency songs continue to persist near busy streets",
+          "start": 309,
+          "end": 388
+        }
+      },
+      {
+        "id": "q2",
+        "prompt": "What acts as an environmental filter across bird communities? (Max 2 words)",
+        "type": "short_answer",
+        "maxWords": 2,
+        "answer": "ambient noise",
+        "evidence": {
+          "ref": "Section 1",
+          "exactQuote": "ambient noise acts as an environmental filter across avian communities",
+          "start": 121,
+          "end": 191
+        }
+      }
+    ]
+  }
+}

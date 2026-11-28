@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "skill": "reading",
+  "targetBand": 4.5,
+  "title": "How Birds Survive and Adapt in Modern Cities",
+  "sourceText": "Cities around the world are growing faster than ever before. Concrete buildings, busy asphalt roads, and tall glass towers are replacing natural green forests and open grasslands. While many wild animal species struggle to survive in these artificial human environments, certain bird species have shown surprising resilience and ability to adapt.\n\nRecent scientific studies conducted in major metropolitan areas show that urban green spaces, such as public parks, community gardens, and tree-lined streets, play a crucial role in supporting local avian populations. Birds in urban centers often modify their natural behaviors to overcome new challenges. For instance, several songbird species have been observed singing at higher audio frequencies or during quieter nighttime hours to ensure their mating calls and territorial warnings are heard above the loud, continuous rumble of city traffic.\n\nIn addition to noise pollution, city birds must find dependable food sources and safe nesting locations. Urban birds frequently build nests using artificial materials, such as string, plastic ribbons, and insulation fibers. Many urban species, including pigeons, sparrows, and crows, have also diversified their diet to take advantage of discarded human food waste. Urban planners and architects are now recognizing the ecological importance of green corridors—continuous pathways of vegetation that connect separate parks—allowing birds to travel safely across the urban landscape.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "tfng",
+      "prompt": "Most wild animal species find it easy to live in large modern cities.",
+      "answer": "FALSE",
+      "evidence": {
+        "ref": "Paragraph 1",
+        "exactQuote": "While many wild animal species struggle to survive in these artificial human environments, certain bird species have shown surprising resilience and ability to adapt."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "short_answer",
+      "prompt": "What do continuous pathways of vegetation connecting city parks provide for birds?",
+      "maxWords": 2,
+      "answer": "green corridors",
+      "evidence": {
+        "ref": "Paragraph 3",
+        "exactQuote": "Urban planners and architects are now recognizing the ecological importance of green corridors—continuous pathways of vegetation that connect separate parks"
+      }
+    }
+  ]
+}

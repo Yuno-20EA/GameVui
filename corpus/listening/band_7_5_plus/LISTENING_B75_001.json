@@ -1,0 +1,34 @@
+{
+  "corpusId": "LISTENING_B75_001",
+  "skill": "listening",
+  "targetBand": 7.5,
+  "sourceHash": "d6b28ef99dedf66876aeb80861945abc563aba264d4ca20f30cafdc32e23ec92",
+  "source": {
+    "title": "Precision Laser Interferometry Colloquium",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "targetBand": 7.5,
+    "title": "Precision Laser Interferometry Colloquium",
+    "sourceText": "Modern optical interferometers detect microscopic spatial strains on the order of ten to the minus twenty-one. Cryogenic sapphire mirror suspensions and squeezed-light injection help suppress thermal and quantum noise floors during observation.",
+    "sourceHash": "d6b28ef99dedf66876aeb80861945abc563aba264d4ca20f30cafdc32e23ec92",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What material is used in the cryogenic mirror suspensions? (Max 2 words)",
+        "type": "short_answer",
+        "maxWords": 2,
+        "answer": "cryogenic sapphire",
+        "evidence": {
+          "ref": "Audio Transcript",
+          "exactQuote": "Cryogenic sapphire mirror suspensions and squeezed-light injection",
+          "start": 111,
+          "end": 177
+        }
+      }
+    ]
+  }
+}

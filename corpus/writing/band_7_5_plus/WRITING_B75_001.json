@@ -1,0 +1,33 @@
+{
+  "corpusId": "WRITING_B75_001",
+  "skill": "writing",
+  "targetBand": 7.5,
+  "sourceHash": "483a6eb5efb8d32d744a5ed20c9c9d97a2affd50ebd858561041433fb57aac60",
+  "source": {
+    "title": "State Funding of Pure Scientific Research",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "writing",
+    "targetBand": 7.5,
+    "title": "State Funding of Pure Scientific Research",
+    "sourceText": "Governments allocate substantial taxpayer capital to theoretical astrophysics and quantum computing with no immediate commercial utility. Proponents assert that foundational breakthroughs stimulate unforeseen long-term technological transformations, whereas skeptics insist public funds should exclusively address immediate socioeconomic crises. Evaluate both arguments and state your conclusion.",
+    "sourceHash": "483a6eb5efb8d32d744a5ed20c9c9d97a2affd50ebd858561041433fb57aac60",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Proponents claim foundational breakthroughs drive unexpected long-term changes.",
+        "type": "tfng",
+        "answer": "TRUE",
+        "evidence": {
+          "ref": "Writing Prompt",
+          "exactQuote": "foundational breakthroughs stimulate unforeseen long-term technological transformations",
+          "start": 161,
+          "end": 248
+        }
+      }
+    ]
+  }
+}

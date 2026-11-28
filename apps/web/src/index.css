@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --color-hp-full: #22c55e;
+  --color-hp-mid: #eab308;
+  --color-hp-low: #ef4444;
+  --color-evidence-match: #10b981;
+  --color-evidence-clue: #f59e0b;
+  --color-evidence-wrong: #f43f5e;
+  --color-codex-bg: rgba(15, 23, 42, 0.85);
+  --color-codex-border: #38bdf8;
+  --color-quest-gold: #fbbf24;
+}
+
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Custom sleek scrollbar for Passage Codex */
+.codex-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.codex-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.4);
+}
+.codex-scroll::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border-radius: 9999px;
+}
+.codex-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.65);
+}

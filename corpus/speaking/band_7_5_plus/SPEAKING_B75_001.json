@@ -1,0 +1,33 @@
+{
+  "corpusId": "SPEAKING_B75_001",
+  "skill": "speaking",
+  "targetBand": 7.5,
+  "sourceHash": "a24b2903f011b1a8a6f6d72df02d61e153d89aff3dbe4ceddc0e38ed0377216c",
+  "source": {
+    "title": "Cultural Preservation vs Global Linguistic Homogenization",
+    "publisher": "IELTS Quest Curated Speaking Discussion",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "speaking",
+    "targetBand": 7.5,
+    "title": "Cultural Preservation vs Global Linguistic Homogenization",
+    "sourceText": "Analyze the tensions between global communication using international lingua francas and the preservation of indigenous linguistic heritage. Explore whether state language revitalization policies are practically sustainable in an increasingly interconnected global digital economy.",
+    "sourceHash": "a24b2903f011b1a8a6f6d72df02d61e153d89aff3dbe4ceddc0e38ed0377216c",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The discussion addresses global lingua francas and indigenous language preservation.",
+        "type": "tfng",
+        "answer": "TRUE",
+        "evidence": {
+          "ref": "Speaking Prompt",
+          "exactQuote": "Analyze the tensions between global communication using international lingua francas and the preservation of indigenous linguistic heritage",
+          "start": 0,
+          "end": 139
+        }
+      }
+    ]
+  }
+}

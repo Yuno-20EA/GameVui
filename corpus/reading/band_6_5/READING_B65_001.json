@@ -1,0 +1,52 @@
+{
+  "corpusId": "READING_B65_001",
+  "skill": "reading",
+  "targetBand": 6.5,
+  "sourceHash": "d92b8b84927b8c25f6f23f3345179e500caba27c572fde4bf9aa6031a30c5593",
+  "source": {
+    "title": "Cognitive Fatigue and Economic Decision-Making",
+    "publisher": "PLOS ONE (Mullette-Gillman et al., 2015)",
+    "license": "CC-BY 4.0",
+    "doi": "10.1371/journal.pone.0132022",
+    "sourceUrl": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0132022"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "reading",
+    "targetBand": 6.5,
+    "title": "Cognitive Fatigue and Economic Decision-Making",
+    "sourceText": "Sustained cognitive exertion alters human risk evaluation in unexpected ways. An empirical study in PLOS ONE evaluated economic choices following intensive working memory tasks. Contrary to the prediction that fatigue systematically produces risk aversion, fatigued subjects exhibited heightened intra-individual choice variability and erratic decision-making strategies across repeated trials.",
+    "sourceHash": "d92b8b84927b8c25f6f23f3345179e500caba27c572fde4bf9aa6031a30c5593",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Fatigued subjects consistently displayed extreme risk aversion.",
+        "type": "tfng",
+        "answer": "FALSE",
+        "evidence": {
+          "ref": "Paragraph 1",
+          "exactQuote": "fatigued subjects exhibited heightened intra-individual choice variability and erratic decision-making strategies",
+          "start": 257,
+          "end": 370
+        }
+      },
+      {
+        "id": "q2",
+        "prompt": "How did cognitive fatigue influence participant decision strategies?",
+        "type": "mcq",
+        "options": [
+          "A. It increased choice variability across repeated trials",
+          "B. It eliminated individual risk preferences entirely",
+          "C. It improved short-term memory retention"
+        ],
+        "answer": "A. It increased choice variability across repeated trials",
+        "evidence": {
+          "ref": "Paragraph 1",
+          "exactQuote": "fatigued subjects exhibited heightened intra-individual choice variability and erratic decision-making strategies across repeated trials",
+          "start": 257,
+          "end": 393
+        }
+      }
+    ]
+  }
+}

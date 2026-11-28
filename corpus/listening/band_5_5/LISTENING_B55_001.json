@@ -1,0 +1,33 @@
+{
+  "corpusId": "LISTENING_B55_001",
+  "skill": "listening",
+  "targetBand": 5.5,
+  "sourceHash": "41bc3e4ab5c653a31a3fc947ede946b9a0325bce31970065bc9b87163dfee09f",
+  "source": {
+    "title": "Ancient Manuscripts Wing Orientation Tour",
+    "publisher": "IELTS Quest Curated Open Audio Transcript",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "listening",
+    "targetBand": 5.5,
+    "title": "Ancient Manuscripts Wing Orientation Tour",
+    "sourceText": "Good morning visitors. Directly to the north of the entrance rotunda sits the Conservation Lab where specialists restore medieval parchment scrolls. To the east beside the stone courtyard fountain, you will find the quiet Reading Alcove.",
+    "sourceHash": "41bc3e4ab5c653a31a3fc947ede946b9a0325bce31970065bc9b87163dfee09f",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The quiet Reading Alcove sits to the east beside the courtyard fountain.",
+        "type": "tfng",
+        "answer": "TRUE",
+        "evidence": {
+          "ref": "Audio Transcript",
+          "exactQuote": "To the east beside the stone courtyard fountain, you will find the quiet Reading Alcove",
+          "start": 149,
+          "end": 236
+        }
+      }
+    ]
+  }
+}

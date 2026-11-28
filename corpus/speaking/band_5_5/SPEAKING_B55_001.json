@@ -1,0 +1,33 @@
+{
+  "corpusId": "SPEAKING_B55_001",
+  "skill": "speaking",
+  "targetBand": 5.5,
+  "sourceHash": "47c070e631d2ecd93a551efd810c9c22130f35c1a3950a0d87068eceb72b0faa",
+  "source": {
+    "title": "An Influential Teacher or Mentor",
+    "publisher": "IELTS Quest Curated Speaking Cue Card",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "speaking",
+    "targetBand": 5.5,
+    "title": "An Influential Teacher or Mentor",
+    "sourceText": "Describe a teacher or mentor who had a significant positive influence on your educational journey. You should describe: who the individual was, what subject or skill they taught you, how their teaching style differed from others, and explain why their guidance had a lasting effect on your aspirations.",
+    "sourceHash": "47c070e631d2ecd93a551efd810c9c22130f35c1a3950a0d87068eceb72b0faa",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The topic asks about someone with a positive influence on education.",
+        "type": "tfng",
+        "answer": "TRUE",
+        "evidence": {
+          "ref": "Speaking Prompt",
+          "exactQuote": "Describe a teacher or mentor who had a significant positive influence on your educational journey",
+          "start": 0,
+          "end": 97
+        }
+      }
+    ]
+  }
+}

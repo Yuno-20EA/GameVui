@@ -1,0 +1,39 @@
+{
+  "name": "ielts-quest",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev --workspace=@ielts-quest/api",
+    "dev:web": "npm run dev --workspace=@ielts-quest/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "db:generate": "npm run db:generate --workspace=@ielts-quest/api",
+    "db:migrate": "npm run db:migrate --workspace=@ielts-quest/api",
+    "db:seed": "npm run db:seed --workspace=@ielts-quest/api",
+    "build:web": "npm run build --workspace=@ielts-quest/web",
+    "audit:bundle": "npm run audit:bundle --workspace=@ielts-quest/web",
+    "corpus:ingest": "tsx scripts/ingest-corpus.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.21.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.13.4",
+    "eslint": "^9.21.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.24.1",
+    "vitest": "^3.0.7"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "version": 1,
+  "description": "IELTS Quest Curated Open Access Corpus Registry",
+  "totalTarget": 400,
+  "currentTotal": 16,
+  "skills": {
+    "reading": {
+      "target": 100,
+      "current": 4
+    },
+    "listening": {
+      "target": 100,
+      "current": 4
+    },
+    "writing": {
+      "target": 100,
+      "current": 4
+    },
+    "speaking": {
+      "target": 100,
+      "current": 4
+    }
+  },
+  "ingestedItems": [
+    {
+      "id": "READING_B45_001",
+      "skill": "reading",
+      "targetBand": 4.5,
+      "title": "How Urban Birds Adapt to City Noise",
+      "sourceHash": "7d28be620f2f942cd74fbebafdf27fe0284fe56f91a8f2b65558dcb891b6adc1",
+      "filePath": "reading/band_4_5/READING_B45_001.json"
+    },
+    {
+      "id": "READING_B55_001",
+      "skill": "reading",
+      "targetBand": 5.5,
+      "title": "The Ecological Significance of Wetland Peatlands",
+      "sourceHash": "0d0bafe7e32d82a8d5af47db317331975eb205aa7d58f003063110eed8e7038b",
+      "filePath": "reading/band_5_5/READING_B55_001.json"
+    },
+    {
+      "id": "READING_B65_001",
+      "skill": "reading",
+      "targetBand": 6.5,
+      "title": "Cognitive Fatigue and Economic Decision-Making",
+      "sourceHash": "d92b8b84927b8c25f6f23f3345179e500caba27c572fde4bf9aa6031a30c5593",
+      "filePath": "reading/band_6_5/READING_B65_001.json"
+    },
+    {
+      "id": "READING_B75_001",
+      "skill": "reading",
+      "targetBand": 7.5,
+      "title": "Neuromorphic Architecture and Local Synaptic Plasticity",
+      "sourceHash": "3ab663c443a3cec0feebca4d025a82e86527076bd57816a480aac54b794564cd",
+      "filePath": "reading/band_7_5_plus/READING_B75_001.json"
+    },
+    {
+      "id": "LISTENING_B45_001",
+      "skill": "listening",
+      "targetBand": 4.5,
+      "title": "Campus Central Library Orientation Guide",
+      "sourceHash": "19b1a49b3e61972cafa5d7054d2cf68fbc7ce531865c10ab82b393cc7a46b1c0",
+      "filePath": "listening/band_4_5/LISTENING_B45_001.json"
+    },
+    {
+      "id": "LISTENING_B55_001",
+      "skill": "listening",
+      "targetBand": 5.5,
+      "title": "Ancient Manuscripts Wing Orientation Tour",
+      "sourceHash": "41bc3e4ab5c653a31a3fc947ede946b9a0325bce31970065bc9b87163dfee09f",
+      "filePath": "listening/band_5_5/LISTENING_B55_001.json"
+    },
+    {
+      "id": "LISTENING_B65_001",
+      "skill": "listening",
+      "targetBand": 6.5,
+      "title": "Marine Microplastics Field Research Seminar",
+      "sourceHash": "3ac2ef1ab5684af9aaf7df27c4917076507d2da730e882e4dcc8564335bc6328",
+      "filePath": "listening/band_6_5/LISTENING_B65_001.json"
+    },
+    {
+      "id": "LISTENING_B75_001",
+      "skill": "listening",
+      "targetBand": 7.5,
+      "title": "Precision Laser Interferometry Colloquium",
+      "sourceHash": "d6b28ef99dedf66876aeb80861945abc563aba264d4ca20f30cafdc32e23ec92",
+      "filePath": "listening/band_7_5_plus/LISTENING_B75_001.json"
+    },
+    {
+      "id": "WRITING_B45_001",
+      "skill": "writing",
+      "targetBand": 4.5,
+      "title": "Public Transport Subsidies vs Road Expansions",
+      "sourceHash": "ff58fdc038ffb44c4858922bcff5b0d530d20613a4f93f92ea712e53a6275bbb",
+      "filePath": "writing/band_4_5/WRITING_B45_001.json"
+    },
+    {
+      "id": "WRITING_B55_001",
+      "skill": "writing",
+      "targetBand": 5.5,
+      "title": "Remote Education and University Degree Value",
+      "sourceHash": "53c655fed4a3f11e01698331be6ab8dc6545c40c3d3920f218915c236668651d",
+      "filePath": "writing/band_5_5/WRITING_B55_001.json"
+    },
+    {
+      "id": "WRITING_B65_001",
+      "skill": "writing",
+      "targetBand": 6.5,
+      "title": "Workforce Automation and Social Safety Nets",
+      "sourceHash": "fafe3aace05e3fcae6f3f6b2af6e4b2578f94336e6ffd463c26b285e67400aa7",
+      "filePath": "writing/band_6_5/WRITING_B65_001.json"
+    },
+    {
+      "id": "WRITING_B75_001",
+      "skill": "writing",
+      "targetBand": 7.5,
+      "title": "State Funding of Pure Scientific Research",
+      "sourceHash": "483a6eb5efb8d32d744a5ed20c9c9d97a2affd50ebd858561041433fb57aac60",
+      "filePath": "writing/band_7_5_plus/WRITING_B75_001.json"
+    },
+    {
+      "id": "SPEAKING_B45_001",
+      "skill": "speaking",
+      "targetBand": 4.5,
+      "title": "Hometown Features and Daily Habits",
+      "sourceHash": "691d3ef5694b884d5b8358a8cabe2701ec0d5a6291a11a05b885fe3989976ac4",
+      "filePath": "speaking/band_4_5/SPEAKING_B45_001.json"
+    },
+    {
+      "id": "SPEAKING_B55_001",
+      "skill": "speaking",
+      "targetBand": 5.5,
+      "title": "An Influential Teacher or Mentor",
+      "sourceHash": "47c070e631d2ecd93a551efd810c9c22130f35c1a3950a0d87068eceb72b0faa",
+      "filePath": "speaking/band_5_5/SPEAKING_B55_001.json"
+    },
+    {
+      "id": "SPEAKING_B65_001",
+      "skill": "speaking",
+      "targetBand": 6.5,
+      "title": "Community Environmental Initiatives and Renewable Energy",
+      "sourceHash": "7ae2a4741936b26e2266bbafdbbbb2d8883dc08e2f3f44532dcf270ef3e95ed8",
+      "filePath": "speaking/band_6_5/SPEAKING_B65_001.json"
+    },
+    {
+      "id": "SPEAKING_B75_001",
+      "skill": "speaking",
+      "targetBand": 7.5,
+      "title": "Cultural Preservation vs Global Linguistic Homogenization",
+      "sourceHash": "a24b2903f011b1a8a6f6d72df02d61e153d89aff3dbe4ceddc0e38ed0377216c",
+      "filePath": "speaking/band_7_5_plus/SPEAKING_B75_001.json"
+    }
+  ]
+}

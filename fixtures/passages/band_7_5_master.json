@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "skill": "reading",
+  "targetBand": 7.5,
+  "title": "Bio-Inspired Architectures: Bridging Artificial Neural Networks and Cortical Computation",
+  "sourceText": "The meteoric ascent of deep artificial neural networks (ANNs) has prompted profound epistemological debates at the intersection of computer science and cognitive neuroscience. While contemporary multi-layered perceptrons and transformer architectures exhibit superhuman proficiency in narrow pattern recognition and syntactic generation tasks, substantial divergence persists between computational deep learning paradigms and the biological realities of cortical computation. Biologists frequently emphasize that deep backpropagation—the mathematical cornerstone of contemporary supervised learning—is biologically implausible due to the non-local transmission of weight updates and the strict temporal symmetry required between forward and backward passes.\n\nIn biological mammalian neocortices, synaptic plasticity operates under decentralized, local learning rules, such as Spike-Timing-Dependent Plasticity (STDP), wherein weight adjustments depend strictly upon the precise sub-millisecond temporal correlations of pre- and post-synaptic action potentials. Furthermore, cortical circuits exhibit immense recurrent connectivity, sparse dendritic integration, and intrinsic neuromodulatory gating—features largely abstracted away in standard feedforward algorithmic designs. Recent interdisciplinary investigations explore predictive coding architectures and equilibrium propagation as biologically feasible alternatives, postulating that cortical hierarchies continuously generate top-down generative predictions that are perpetually reconciled against bottom-up sensory discrepancy signals.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "tfng",
+      "prompt": "Conventional backpropagation accurately mirrors the exact biological mechanisms of synaptic weight modification observed in the human brain.",
+      "answer": "FALSE",
+      "evidence": {
+        "ref": "Paragraph 1",
+        "exactQuote": "Biologists frequently emphasize that deep backpropagation—the mathematical cornerstone of contemporary supervised learning—is biologically implausible due to the non-local transmission of weight updates and the strict temporal symmetry required between forward and backward passes."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "gap_fill",
+      "prompt": "In biological neocortices, adjustments in synaptic weight are governed by decentralized and _____ learning rules.",
+      "maxWords": 1,
+      "answer": "local",
+      "evidence": {
+        "ref": "Paragraph 2",
+        "exactQuote": "In biological mammalian neocortices, synaptic plasticity operates under decentralized, local learning rules"
+      }
+    }
+  ]
+}

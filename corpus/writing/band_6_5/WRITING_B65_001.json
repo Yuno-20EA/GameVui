@@ -1,0 +1,34 @@
+{
+  "corpusId": "WRITING_B65_001",
+  "skill": "writing",
+  "targetBand": 6.5,
+  "sourceHash": "fafe3aace05e3fcae6f3f6b2af6e4b2578f94336e6ffd463c26b285e67400aa7",
+  "source": {
+    "title": "Workforce Automation and Social Safety Nets",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "writing",
+    "targetBand": 6.5,
+    "title": "Workforce Automation and Social Safety Nets",
+    "sourceText": "Artificial intelligence and automated robotics are poised to replace traditional human jobs in finance, transport, and manufacturing. Some economists advocate for universal basic income funded by robotics taxation, whereas critics claim market re-skilling is sufficient. Discuss both perspectives and present your considered view.",
+    "sourceHash": "fafe3aace05e3fcae6f3f6b2af6e4b2578f94336e6ffd463c26b285e67400aa7",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "What policy do some economists propose funding via robotics taxation? (Max 3 words)",
+        "type": "short_answer",
+        "maxWords": 3,
+        "answer": "universal basic income",
+        "evidence": {
+          "ref": "Writing Prompt",
+          "exactQuote": "Some economists advocate for universal basic income funded by robotics taxation",
+          "start": 134,
+          "end": 213
+        }
+      }
+    ]
+  }
+}

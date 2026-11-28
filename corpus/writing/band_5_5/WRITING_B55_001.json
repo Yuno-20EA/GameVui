@@ -1,0 +1,33 @@
+{
+  "corpusId": "WRITING_B55_001",
+  "skill": "writing",
+  "targetBand": 5.5,
+  "sourceHash": "53c655fed4a3f11e01698331be6ab8dc6545c40c3d3920f218915c236668651d",
+  "source": {
+    "title": "Remote Education and University Degree Value",
+    "publisher": "IELTS Quest Curated Writing Prompt",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "writing",
+    "targetBand": 5.5,
+    "title": "Remote Education and University Degree Value",
+    "sourceText": "With advances in digital technology, online universities and remote degree programs are becoming increasingly common. Some argue this democratizes education, while others think campus-based study is vital for social and professional development. Discuss both views and give your opinion.",
+    "sourceHash": "53c655fed4a3f11e01698331be6ab8dc6545c40c3d3920f218915c236668651d",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The prompt mentions that online degree programs are growing more common.",
+        "type": "tfng",
+        "answer": "TRUE",
+        "evidence": {
+          "ref": "Writing Prompt",
+          "exactQuote": "online universities and remote degree programs are becoming increasingly common",
+          "start": 37,
+          "end": 116
+        }
+      }
+    ]
+  }
+}

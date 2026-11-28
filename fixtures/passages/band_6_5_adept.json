@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "skill": "reading",
+  "targetBand": 6.5,
+  "title": "Cognitive Fatigue and Its Destabilizing Effects on Economic Decision-Making",
+  "sourceText": "In contemporary knowledge-based economies, professionals are regularly required to sustain high levels of focused mental effort over prolonged periods. Whether evaluating stock market fluctuations, approving judicial sentences, or diagnosing complex medical symptoms, individuals must make consecutive high-stakes choices under varying states of mental fatigue. While physical exhaustion and its physiological ramifications have been extensively cataloged, the subtle mechanisms through which sustained cognitive exertion destabilizes rational decision-making remain an active domain of inquiry.\n\nA groundbreaking empirical investigation published in PLOS ONE by Mullette-Gillman and colleagues sought to examine how prolonged mental engagement directly modulates economic risk preferences. The researchers instituted a rigorously controlled between-subject laboratory experiment. One cohort of participants was subjected to an intensive, ninety-minute cognitive battery consisting of continuous working memory challenges (specifically, the demanding N-back task). Concurrently, a control group engaged in passive, non-taxing activities, such as viewing nature documentaries.\n\nFollowing this initial manipulation, both cohorts performed standardized behavioral economics tasks designed to gauge preferences across risk and ambiguity domains, involving both potential monetary gains and financial losses. Contrary to the initial hypothesis that cognitive exhaustion would systematically induce extreme risk aversion, the empirical data revealed a more nuanced phenomenon: cognitive fatigue significantly escalated intra-individual choice variability. Fatigued subjects did not simply make more conservative choices; rather, their decision-making strategies became erratic, inconsistent, and highly unstable across repeated trials. The findings suggest that mental exhaustion depletes the prefrontal cortex's regulatory capacity to maintain coherent valuation metrics, heightening susceptibility to arbitrary contextual cues.",
+  "questions": [
+    {
+      "id": "q1",
+      "type": "tfng",
+      "prompt": "The primary outcome of cognitive fatigue in the study was that participants consistently made more conservative financial choices.",
+      "answer": "FALSE",
+      "evidence": {
+        "ref": "Paragraph 3",
+        "exactQuote": "Contrary to the initial hypothesis that cognitive exhaustion would systematically induce extreme risk aversion, the empirical data revealed a more nuanced phenomenon: cognitive fatigue significantly escalated intra-individual choice variability."
+      }
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "prompt": "What task was assigned to the control group during the experimental manipulation phase?",
+      "options": [
+        "A. Performing an intensive working memory task",
+        "B. Watching calming non-taxing videos",
+        "C. Completing rapid arithmetic calculations",
+        "D. Evaluating economic risk and ambiguity scenarios"
+      ],
+      "answer": "B. Watching calming non-taxing videos",
+      "evidence": {
+        "ref": "Paragraph 2",
+        "exactQuote": "Concurrently, a control group engaged in passive, non-taxing activities, such as viewing nature documentaries."
+      }
+    }
+  ]
+}

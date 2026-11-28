@@ -1,0 +1,34 @@
+{
+  "corpusId": "SPEAKING_B65_001",
+  "skill": "speaking",
+  "targetBand": 6.5,
+  "sourceHash": "7ae2a4741936b26e2266bbafdbbbb2d8883dc08e2f3f44532dcf270ef3e95ed8",
+  "source": {
+    "title": "Community Environmental Initiatives and Renewable Energy",
+    "publisher": "IELTS Quest Curated Speaking Discussion",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "speaking",
+    "targetBand": 6.5,
+    "title": "Community Environmental Initiatives and Renewable Energy",
+    "sourceText": "Discuss how grassroots environmental initiatives impact municipal sustainability. Consider: citizen participation in recycling, municipal incentives for solar energy adoption, and the comparative responsibility of multinational corporations versus individual consumers in reducing carbon footprints.",
+    "sourceHash": "7ae2a4741936b26e2266bbafdbbbb2d8883dc08e2f3f44532dcf270ef3e95ed8",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "The discussion explores how grassroots initiatives impact municipal _____.",
+        "type": "gap_fill",
+        "maxWords": 1,
+        "answer": "sustainability",
+        "evidence": {
+          "ref": "Speaking Prompt",
+          "exactQuote": "grassroots environmental initiatives impact municipal sustainability",
+          "start": 12,
+          "end": 80
+        }
+      }
+    ]
+  }
+}

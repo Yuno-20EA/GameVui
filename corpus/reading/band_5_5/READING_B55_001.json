@@ -1,0 +1,46 @@
+{
+  "corpusId": "READING_B55_001",
+  "skill": "reading",
+  "targetBand": 5.5,
+  "sourceHash": "0d0bafe7e32d82a8d5af47db317331975eb205aa7d58f003063110eed8e7038b",
+  "source": {
+    "title": "The Ecological Significance of Wetland Peatlands",
+    "publisher": "IELTS Quest Curated Open Educational Resource",
+    "license": "CC0-1.0"
+  },
+  "spec": {
+    "schemaVersion": 1,
+    "skill": "reading",
+    "targetBand": 5.5,
+    "title": "The Ecological Significance of Wetland Peatlands",
+    "sourceText": "Peatlands cover roughly three percent of Earth land area yet store twice as much carbon as all forests combined. Waterlogged anoxic conditions dramatically slow down plant decomposition, building thick layers of organic peat over centuries. However, agricultural drainage exposes subsurface carbon to oxygen and releases stored greenhouse gases back into the atmosphere.",
+    "sourceHash": "0d0bafe7e32d82a8d5af47db317331975eb205aa7d58f003063110eed8e7038b",
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Peatlands store less carbon than the world forests.",
+        "type": "tfng",
+        "answer": "FALSE",
+        "evidence": {
+          "ref": "Paragraph 1",
+          "exactQuote": "store twice as much carbon as all forests combined",
+          "start": 61,
+          "end": 111
+        }
+      },
+      {
+        "id": "q2",
+        "prompt": "Waterlogged anoxic conditions greatly slow down plant _____.",
+        "type": "gap_fill",
+        "maxWords": 1,
+        "answer": "decomposition",
+        "evidence": {
+          "ref": "Paragraph 1",
+          "exactQuote": "Waterlogged anoxic conditions dramatically slow down plant decomposition",
+          "start": 113,
+          "end": 185
+        }
+      }
+    ]
+  }
+}
