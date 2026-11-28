@@ -1,4 +1,4 @@
-# IELTS QUEST
+# GameVui: IELTS QUEST
 
 Data-driven IELTS RPG powered by **Phaser 4**, **React + Tailwind CSS DOM Overlay**, **Hono**, **Drizzle ORM (PostgreSQL)**, and **Redis**.
 
