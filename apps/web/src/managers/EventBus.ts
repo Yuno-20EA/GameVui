@@ -1,11 +1,31 @@
 export type HeroId = 'lexi' | 'veritus' | 'echo';
 
 export type GameEvents = {
-  'combat:hit': { readonly heroId: HeroId; readonly questionId: string };
+  'combat:hit': { readonly heroId: HeroId; readonly questionId: string; readonly comboCount?: number };
   'combat:hurt': { readonly heroId: HeroId; readonly hpRemaining: number };
   'combat:victory': { readonly heroId: HeroId };
   'combat:defeat': { readonly heroId: HeroId };
+  'sim:pulse': {
+    readonly stageIndex: number;
+    readonly paramValue: number;
+    readonly source: 'hud' | 'canvas' | 'keyboard' | 'answer';
+  };
+  'listening:cue': {
+    readonly actIndex: number;
+    readonly speakerName: string;
+    readonly speakerSide: 'left' | 'right';
+    readonly zoneLabel: string;
+    readonly line: string;
+  };
+  'speaking:duel': {
+    readonly heroId: HeroId;
+    readonly comboCount: number;
+    readonly lexicalHitCount: number;
+    readonly composureRatio: number;
+  };
   'map:selectHotspot': { readonly hotspotId: string };
+  'reading:stageComplete': { readonly stageId: string; readonly stageIndex: number };
+  'reading:scenarioReset': { readonly specHash: string };
   'scene:ready': { readonly sceneKey: string };
 };
 

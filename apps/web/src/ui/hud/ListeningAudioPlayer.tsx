@@ -1,40 +1,60 @@
+import { Captions, MapPin, Pause, Play, Radio, Users } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type JSX } from 'react';
 import { BrowserSpeechOutAdapter } from '../../adapters/SpeechAdapters.js';
+import {
+  buildListeningCinematicCues,
+  findCinematicCueAtProgress,
+  type ListeningCinematicCue,
+} from '../../game/classmateEngine.js';
+import { useGameStore } from '../../stores/useGameStore.js';
 
 interface ListeningAudioPlayerProps {
   readonly transcript: string;
   readonly title: string;
 }
 
-interface TranscriptCue {
-  readonly index: number;
-  readonly text: string;
-  readonly wordCount: number;
-}
-
 export function ListeningAudioPlayer({
   transcript,
   title,
 }: ListeningAudioPlayerProps): JSX.Element {
+  const activeSpec = useGameStore((s) => s.activeSpec);
+  const syncListeningCue = useGameStore((s) => s.syncListeningCue);
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState<0.75 | 1.0 | 1.25>(1.0);
   const [progress, setProgress] = useState(0);
+  const [showCaptions, setShowCaptions] = useState(true);
 
   const speechOutRef = useRef<BrowserSpeechOutAdapter | null>(null);
   const intervalRef = useRef<number | null>(null);
+  const lastSyncedCueIndexRef = useRef<number>(-1);
 
-  const cues = useMemo<readonly TranscriptCue[]>(() => {
-    const sentences = transcript
-      .split(/(?<=[.!?])\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const list = sentences.length > 0 ? sentences : [transcript];
-    return list.map((text, index) => ({
-      index,
-      text,
-      wordCount: Math.max(1, text.split(/\s+/).filter(Boolean).length),
-    }));
-  }, [transcript]);
+  const cues = useMemo<readonly ListeningCinematicCue[]>(() => {
+    if (activeSpec && activeSpec.skill === 'listening') {
+      return buildListeningCinematicCues(activeSpec);
+    }
+    return buildListeningCinematicCues({
+      schemaVersion: 1,
+      skill: 'listening',
+      targetBand: 6.0,
+      title,
+      sourceText: transcript,
+      sourceHash: '0'.repeat(64),
+      questions: [],
+    });
+  }, [activeSpec, title, transcript]);
+
+  const acts = useMemo(() => {
+    const map = new Map<number, ListeningCinematicCue>();
+    for (const cue of cues) {
+      if (!map.has(cue.actIndex)) {
+        map.set(cue.actIndex, cue);
+      }
+    }
+    return [...map.values()];
+  }, [cues]);
+
+  const activeCue = findCinematicCueAtProgress(cues, progress) ?? cues[0] ?? null;
 
   const clearPlaybackTimer = (): void => {
     if (intervalRef.current !== null) {
@@ -51,19 +71,41 @@ export function ListeningAudioPlayer({
     };
   }, []);
 
+  useEffect(() => {
+    if (!activeCue || lastSyncedCueIndexRef.current === activeCue.index) {
+      return;
+    }
+    lastSyncedCueIndexRef.current = activeCue.index;
+    syncListeningCue({
+      actIndex: activeCue.actIndex,
+      speakerName: activeCue.speakerName,
+      speakerSide: activeCue.speakerSide,
+      zoneLabel: activeCue.zoneLabel,
+      line: activeCue.line,
+    });
+    if (isPlaying) {
+      speechOutRef.current?.speak(activeCue.line, speed, activeCue.pitch);
+    }
+  }, [activeCue, isPlaying, speed, syncListeningCue]);
+
   const startPlaybackFrom = (startProgress: number, activeSpeed: 0.75 | 1.0 | 1.25): void => {
     clearPlaybackTimer();
-    const cueIdx = Math.min(cues.length - 1, Math.floor((startProgress / 100) * cues.length));
-    const remainingText = cues
-      .slice(Math.max(0, cueIdx))
-      .map((c) => c.text)
-      .join(' ');
-
-    speechOutRef.current?.speak(remainingText, activeSpeed);
+    const cue = findCinematicCueAtProgress(cues, startProgress) ?? cues[0];
+    if (cue) {
+      lastSyncedCueIndexRef.current = cue.index;
+      syncListeningCue({
+        actIndex: cue.actIndex,
+        speakerName: cue.speakerName,
+        speakerSide: cue.speakerSide,
+        zoneLabel: cue.zoneLabel,
+        line: cue.line,
+      });
+      speechOutRef.current?.speak(cue.line, activeSpeed, cue.pitch);
+    }
     setIsPlaying(true);
 
-    const totalWords = Math.max(10, transcript.trim().split(/\s+/).filter(Boolean).length);
-    const baseDurationSeconds = Math.max(5, (totalWords / 145) * 60);
+    const totalWords = Math.max(12, transcript.trim().split(/\s+/).filter(Boolean).length);
+    const baseDurationSeconds = Math.max(6, (totalWords / 145) * 60);
     let current = startProgress >= 100 ? 0 : startProgress;
     setProgress(current);
 
@@ -104,47 +146,112 @@ export function ListeningAudioPlayer({
     }
   };
 
-  const activeCueIndex = Math.min(cues.length - 1, Math.floor((progress / 100) * cues.length));
-  const activeCue = cues[Math.max(0, activeCueIndex)];
+  const handleJumpAct = (actCue: ListeningCinematicCue): void => {
+    const targetProgress = Math.min(99, actCue.startPercent + 1);
+    setProgress(targetProgress);
+    if (isPlaying) {
+      startPlaybackFrom(targetProgress, speed);
+    } else {
+      lastSyncedCueIndexRef.current = actCue.index;
+      syncListeningCue({
+        actIndex: actCue.actIndex,
+        speakerName: actCue.speakerName,
+        speakerSide: actCue.speakerSide,
+        zoneLabel: actCue.zoneLabel,
+        line: actCue.line,
+      });
+    }
+  };
 
   return (
-    <div className="bg-slate-900/95 border border-sky-500/40 rounded-xl p-3 shadow-lg backdrop-blur-md flex flex-col gap-2 text-slate-100 pointer-events-auto">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
+    <div
+      data-testid="listening-cinematic-player"
+      className="bg-slate-950/95 border border-sky-500/45 rounded-xl p-3 shadow-xl flex flex-col gap-2.5 text-slate-100 pointer-events-auto"
+    >
+      {/* Top Broadcast Controls */}
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
           <button
             type="button"
             onClick={handleTogglePlay}
             aria-label={isPlaying ? 'Pause Audio Broadcast' : 'Play Audio Broadcast'}
             title={isPlaying ? 'Pause Audio Broadcast' : 'Play Audio Broadcast'}
-            className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm transition-colors cursor-pointer ${isPlaying
-              ? 'bg-amber-600 hover:bg-amber-500 text-white'
-              : 'bg-sky-600 hover:bg-sky-500 text-white'
-              }`}
+            className={`w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm transition-colors cursor-pointer shrink-0 ${
+              isPlaying
+                ? 'bg-amber-500 hover:bg-amber-400 text-slate-950'
+                : 'bg-sky-600 hover:bg-sky-500 text-white'
+            }`}
           >
-            {isPlaying ? '⏸' : '▶'}
+            {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
           </button>
-          <div className="text-xs">
-            <span className="font-semibold text-sky-400 block">Listening Broadcast:</span>
-            <span className="text-slate-300 line-clamp-1">{title}</span>
+          <div className="min-w-0 text-xs">
+            <div className="flex items-center gap-1.5 font-bold text-sky-400">
+              <Radio className="w-3.5 h-3.5 shrink-0" />
+              <span>Cinematic Stage Audio</span>
+            </div>
+            <div className="text-slate-300 truncate">{title}</div>
           </div>
         </div>
 
-        {/* Speed Controls */}
-        <div className="flex items-center gap-1 bg-slate-950/80 p-1 rounded-lg border border-slate-800">
-          {([0.75, 1.0, 1.25] as const).map((s) => (
+        {/* Speed & Captions Controls */}
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              setShowCaptions((v) => !v);
+            }}
+            aria-pressed={showCaptions}
+            title="Bật/Tắt phụ đề hội thoại"
+            className={`px-2 py-1 rounded-md border text-[11px] font-semibold inline-flex items-center gap-1 cursor-pointer whitespace-nowrap ${
+              showCaptions
+                ? 'border-sky-400/60 bg-sky-950/60 text-sky-200'
+                : 'border-slate-700 bg-slate-900 text-slate-400'
+            }`}
+          >
+            <Captions className="w-3 h-3" />
+            {showCaptions ? 'Sub On' : 'Sub Off'}
+          </button>
+
+          <div className="flex items-center gap-0.5 bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+            {([0.75, 1.0, 1.25] as const).map((s) => (
+              <button
+                key={String(s)}
+                type="button"
+                onClick={() => {
+                  handleSpeedChange(s);
+                }}
+                className={`px-2 py-0.5 rounded text-[11px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  speed === s ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                {`${String(s)}x`}
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Stage Act Chapters */}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {acts.map((actCue) => {
+          const isCurrentAct = activeCue?.actIndex === actCue.actIndex;
+          return (
             <button
-              key={String(s)}
+              key={actCue.actIndex}
               type="button"
               onClick={() => {
-                handleSpeedChange(s);
+                handleJumpAct(actCue);
               }}
-              className={`px-2 py-0.5 rounded text-[11px] font-bold transition-colors cursor-pointer ${speed === s ? 'bg-sky-600 text-white' : 'text-slate-400 hover:text-slate-200'
-                }`}
+              className={`px-2 py-1 rounded-md border text-[10.5px] font-bold transition cursor-pointer whitespace-nowrap ${
+                isCurrentAct
+                  ? 'border-sky-400 bg-sky-500/20 text-sky-100'
+                  : 'border-slate-800 bg-slate-900 text-slate-400 hover:border-slate-600'
+              }`}
             >
-              {`${String(s)}x`}
+              {`Chặng ${String(actCue.actIndex + 1)} · ${actCue.zoneLabel}`}
             </button>
-          ))}
-        </div>
+          );
+        })}
       </div>
 
       {/* Interactive Scrub Slider */}
@@ -159,16 +266,28 @@ export function ListeningAudioPlayer({
         className="dom-overlay-interactive w-full accent-sky-500 h-1.5 bg-slate-800 rounded-lg cursor-pointer"
       />
 
-      {/* Timestamp / Cue Sync Display */}
+      {/* Cinematic Speaker Card & Dialogue Subtitle */}
       {activeCue ? (
-        <div className="flex items-center justify-between gap-2 text-[11px] text-slate-400">
-          <span className="truncate">
-            {`Cue ${String(activeCue.index + 1)}/${String(cues.length)}: ${activeCue.text}`}
-          </span>
-          <span className="font-mono text-sky-300 shrink-0">{`${String(Math.round(progress))}%`}</span>
+        <div className="rounded-lg border border-slate-800 bg-slate-900/90 p-2.5 space-y-1">
+          <div className="flex items-center justify-between gap-2 text-[11px]">
+            <span className="inline-flex items-center gap-1 font-bold text-amber-300">
+              <Users className="w-3 h-3" />
+              {`${activeCue.speakerName} (${activeCue.speakerRole})`}
+            </span>
+            <span className="inline-flex items-center gap-1 font-mono text-sky-300">
+              <MapPin className="w-3 h-3" />
+              {`${activeCue.zoneLabel} · ${String(Math.round(progress))}%`}
+            </span>
+          </div>
+          {showCaptions ? (
+            <p className="text-xs text-slate-200 leading-relaxed">{`"${activeCue.line}"`}</p>
+          ) : (
+            <p className="text-[11px] text-slate-400 italic">
+              Chế độ nghe không phụ đề đang bật — hãy tập trung nghe và trả lời câu hỏi!
+            </p>
+          )}
         </div>
       ) : null}
     </div>
   );
 }
-

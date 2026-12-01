@@ -6,7 +6,7 @@ export interface SttAdapter {
 
 export interface SpeechOutAdapter {
   readonly isSupported: boolean;
-  speak(text: string, rate?: number): void;
+  speak(text: string, rate?: number, pitch?: number): void;
   stop(): void;
 }
 
@@ -143,7 +143,7 @@ export class BrowserSpeechOutAdapter implements SpeechOutAdapter {
     return typeof window !== 'undefined' && 'speechSynthesis' in window;
   }
 
-  public speak(text: string, rate = 0.95): void {
+  public speak(text: string, rate = 0.95, pitch = 1.0): void {
     if (!this.isSupported || text.trim().length === 0) {
       return;
     }
@@ -151,6 +151,7 @@ export class BrowserSpeechOutAdapter implements SpeechOutAdapter {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = 'en-GB';
     utterance.rate = Math.min(2.0, Math.max(0.5, rate));
+    utterance.pitch = Math.min(1.8, Math.max(0.6, pitch));
     window.speechSynthesis.speak(utterance);
   }
 

@@ -1,3 +1,4 @@
+import { GoogleGenAI } from '@google/genai';
 import type {
   GradeWritingRequest,
   SpeakingTurnRequest,
@@ -17,24 +18,6 @@ export interface LiveLlmConfig {
   readonly anthropicApiKey?: string;
   readonly anthropicModel: string;
 }
-
-const GeminiResponseSchema = z.object({
-  candidates: z
-    .array(
-      z.object({
-        content: z.object({
-          parts: z.array(z.object({ text: z.string().optional() })),
-        }),
-      })
-    )
-    .min(1),
-  usageMetadata: z
-    .object({
-      promptTokenCount: z.number().int().nonnegative().optional(),
-      candidatesTokenCount: z.number().int().nonnegative().optional(),
-    })
-    .optional(),
-});
 
 const AnthropicResponseSchema = z.object({
   content: z
@@ -88,8 +71,12 @@ Generate a LevelSpec JSON object:
 - skill: "${input.skill}"
 - targetBand: ${String(input.targetBand)}
 - title: "${input.title ?? 'IELTS Quest Challenge'}"
+- topicSummary: "<1-2 concise sentences summarizing the scientific/technical mechanism of this topic>"
 - sourceText: exact source text below
-- questions: 3 to 5 IELTS questions using types from ['tfng','mcq','gap_fill','match_heading','match_info','short_answer'].
+- questions: 6 to 8 authentic IELTS questions using diverse types from ['tfng','mcq','gap_fill','match_heading','match_info','short_answer'].
+  Each question MUST include:
+  - "explanation": "<why the correct answer matches the passage>"
+  - "mistakeTip": "<common IELTS trap or why incorrect options fail>"
 CRITICAL INVARIANT: Every question MUST include "evidence": { "ref": "<paragraph>", "exactQuote": "<VERBATIM substring copied from sourceText>" }.
 ${retryClause}
 
@@ -113,7 +100,11 @@ export class LiveLlmClient implements LlmClient {
   }
 
   public gradeWriting(input: GradeWritingRequest): Promise<LlmGenerationResult> {
-    const prompt = `Evaluate this IELTS Writing Task 2 essay (Target Band ${String(input.targetBand)}).
+    const taskLabel =
+      input.taskType === 'task1'
+        ? 'IELTS Academic Writing Task 1 report (evaluate Task Achievement, clear Overview, and accurate data comparisons; min 150 words)'
+        : 'IELTS Writing Task 2 essay (evaluate Task Response, argument depth, and examples; min 250 words)';
+    const prompt = `Evaluate this ${taskLabel} (Target Band ${String(input.targetBand)}).
 Return STRICT JSON matching:
 {
   "isEstimate": true,
@@ -164,44 +155,51 @@ TRANSCRIPT: ${input.transcript}`;
   private async callGemini(prompt: string): Promise<LlmGenerationResult> {
     const apiKey = this.config.geminiApiKey;
     if (!apiKey) {
-      throw new LlmProviderError('GEMINI_API_KEY is required when LLM_MODE=live and LLM_PROVIDER=gemini.');
+      throw new LlmProviderError(
+        'GEMINI_API_KEY is required when LLM_MODE=live and LLM_PROVIDER=gemini.'
+      );
     }
 
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(this.config.geminiModel)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: AbortSignal.timeout(25_000),
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: 'application/json',
-          temperature: 0.2,
+    const ai = new GoogleGenAI({
+      apiKey,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
         },
-      }),
+      },
     });
 
-    if (!response.ok) {
-      throw new LlmProviderError(`Gemini API returned status ${String(response.status)}`);
+    try {
+      const response = await ai.models.generateContent({
+        model: this.config.geminiModel,
+        contents: prompt,
+        config: {
+          responseMimeType: 'application/json',
+        },
+      });
+
+      const text = response.text ?? '';
+      if (text.trim().length === 0) {
+        throw new LlmProviderError('Gemini API returned an empty JSON payload.');
+      }
+
+      const inputTokens = response.usageMetadata?.promptTokenCount ?? 0;
+      const outputTokens = response.usageMetadata?.candidatesTokenCount ?? 0;
+
+      return {
+        rawPayload: extractJsonObject(text),
+        model: this.config.geminiModel,
+        inputTokens,
+        outputTokens,
+        costUsd: estimateCostUsd('gemini', inputTokens, outputTokens),
+      };
+    } catch (err: unknown) {
+      if (err instanceof LlmProviderError) {
+        throw err;
+      }
+      const message = err instanceof Error ? err.message : 'Unknown Gemini SDK error';
+      throw new LlmProviderError(`Gemini API request failed: ${message}`);
     }
-
-    const body: unknown = await response.json();
-    const parsed = GeminiResponseSchema.safeParse(body);
-    if (!parsed.success) {
-      throw new LlmProviderError('Unexpected Gemini API response structure.');
-    }
-
-    const text = parsed.data.candidates[0]?.content.parts[0]?.text ?? '';
-    const inputTokens = parsed.data.usageMetadata?.promptTokenCount ?? 0;
-    const outputTokens = parsed.data.usageMetadata?.candidatesTokenCount ?? 0;
-
-    return {
-      rawPayload: extractJsonObject(text),
-      model: this.config.geminiModel,
-      inputTokens,
-      outputTokens,
-      costUsd: estimateCostUsd('gemini', inputTokens, outputTokens),
-    };
   }
 
   private async callAnthropic(prompt: string): Promise<LlmGenerationResult> {

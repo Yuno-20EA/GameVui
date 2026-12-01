@@ -1,19 +1,149 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+async function toViewportPoint(
+  page: Page,
+  logicalX: number,
+  logicalY: number
+): Promise<{ readonly x: number; readonly y: number }> {
+  const box = await page.locator('main canvas').boundingBox();
+  if (!box) {
+    throw new Error('Phaser canvas boundingBox not available');
+  }
+  const scale = Math.min(box.width / 1280, box.height / 720);
+  const offsetX = (box.width - 1280 * scale) / 2;
+  const offsetY = (box.height - 720 * scale) / 2;
+  return {
+    x: box.x + offsetX + logicalX * scale,
+    y: box.y + offsetY + logicalY * scale,
+  };
+}
+
+async function waitForPhaserFrame(page: Page): Promise<void> {
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve) => {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => resolve());
+        });
+      })
+  );
+}
+
+async function clickLogicalCanvas(page: Page, lx: number, ly: number): Promise<void> {
+  await waitForPhaserFrame(page);
+  const pt = await toViewportPoint(page, lx, ly);
+  await page.mouse.click(pt.x, pt.y);
+}
+
+async function dragLogicalCanvas(
+  page: Page,
+  fromX: number,
+  fromY: number,
+  toX: number,
+  toY: number
+): Promise<void> {
+  await waitForPhaserFrame(page);
+  const start = await toViewportPoint(page, fromX, fromY);
+  const end = await toViewportPoint(page, toX, toY);
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(end.x, end.y, { steps: 14 });
+  await page.mouse.up();
+}
 
 test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
-  test('mounts Phaser canvas, plays through Reading arena with WASD/Space typing, highlights evidence, and reaches OutcomeModal', async ({
+  test('solves Shinkansen 4-stage Iron-Man style Canvas workshop before unlocking IELTS Reading Exam', async ({
     page,
   }) => {
     await page.goto('/');
 
-    // Assert Phaser canvas is mounted behind DOM Overlay
     const canvas = page.locator('main canvas');
     await expect(canvas).toBeVisible();
 
-    // Filter to Reading quests and enter Novice Citadel
     await page.getByRole('button', { name: 'reading', exact: true }).click();
-    await expect(page.getByText('How Birds Survive and Adapt in Modern Cities')).toBeVisible();
-    await page.getByRole('button', { name: 'Enter Arena' }).first().click();
+    const shinkansenCard = page
+      .locator('div.grid > div', { hasText: "Japan's Shinkansen & Maglev Engineering" })
+      .getByRole('button', { name: 'Enter Arena' });
+    await shinkansenCard.click();
+
+    await expect(page.getByTestId('reading-situation-hud')).toBeVisible();
+    await expect(page.getByTestId('unlock-reading-exam-btn')).toHaveCount(0);
+
+    // Cycle [EN·VI] subtitle toggle
+    await page.getByTestId('subtitle-mode-btn').click();
+    await expect(page.getByTestId('subtitle-vi')).toHaveCount(0);
+    await page.getByTestId('subtitle-mode-btn').click();
+    await expect(page.getByTestId('subtitle-en')).toHaveCount(0);
+    await page.getByTestId('subtitle-mode-btn').click();
+    await expect(page.getByTestId('subtitle-en')).toBeVisible();
+    await expect(page.getByTestId('subtitle-vi')).toBeVisible();
+
+    await expect(page.getByTestId('reading-situation-hud')).toHaveAttribute('data-scene-ready', 'true');
+    await page.getByTestId('begin-situation-btn').click();
+
+    // Stage 1: FSW Friction Stir Welding seam drag_trace
+    await dragLogicalCanvas(page, 430, 318, 850, 318);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 2: 15m Kingfisher Nose drag_snap
+    await dragLogicalCanvas(page, 300, 458, 742, 312);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 3: -269°C Cryo & 150+ km/h Maglev dial_calibrate
+    await dragLogicalCanvas(page, 496, 478, 760, 478);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 4: 3-Phase LSM Breakers toggle_switch
+    await clickLogicalCanvas(page, 430, 455);
+    await clickLogicalCanvas(page, 640, 455);
+    await clickLogicalCanvas(page, 850, 455);
+
+    // Exam CTA unlocks only after all 4 situations clear
+    await expect(page.getByTestId('unlock-reading-exam-btn')).toBeVisible();
+    await page.getByTestId('unlock-reading-exam-btn').click();
+    await expect(page.getByText('Trial 1 / 10')).toBeVisible();
+  });
+
+  test('mounts Phaser canvas, solves Urban Birds Canvas situations, unlocks Reading arena with WASD/Space typing, highlights evidence, and reaches OutcomeModal', async ({
+    page,
+  }) => {
+    await page.goto('/');
+
+    const canvas = page.locator('main canvas');
+    await expect(canvas).toBeVisible();
+
+    await page.getByRole('button', { name: 'reading', exact: true }).click();
+    await expect(page.getByText('How Birds Survive and Adapt in Modern Cities').first()).toBeVisible();
+    await page
+      .locator('div.grid > div', { hasText: 'How Birds Survive and Adapt in Modern Cities' })
+      .first()
+      .getByRole('button', { name: 'Enter Arena' })
+      .click();
+
+    await expect(page.getByTestId('reading-situation-hud')).toHaveAttribute('data-scene-ready', 'true');
+    await page.getByTestId('begin-situation-btn').click();
+
+    // Stage 1: Songbird pitch dial_calibrate (1.8 kHz -> 4.25 kHz)
+    await dragLogicalCanvas(page, 485, 478, 747, 478);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 2: Day rush OFF & Night chorus ON toggle_switch
+    await clickLogicalCanvas(page, 500, 455);
+    await clickLogicalCanvas(page, 780, 455);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 3: Green Corridor + Urban Nest Fibers drag_snap
+    await dragLogicalCanvas(page, 290, 458, 640, 300);
+    await page.waitForTimeout(220);
+    await dragLogicalCanvas(page, 990, 458, 880, 235);
+
+    await expect(page.getByTestId('unlock-reading-exam-btn')).toBeVisible();
+    await page.getByTestId('unlock-reading-exam-btn').click();
 
     // Q1: TFNG -> Select FALSE
     await expect(page.getByText('Trial 1 / 3')).toBeVisible();
@@ -57,12 +187,33 @@ test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
 
     await page.getByRole('button', { name: 'Practice (∞)' }).click();
     await page.getByRole('button', { name: 'reading', exact: true }).click();
-    await expect(page.getByText('Cognitive Fatigue and Economic Decision-Making')).toBeVisible();
+    await expect(page.getByText('Cognitive Fatigue and Economic Decision-Making').first()).toBeVisible();
 
     const adeptCard = page
       .locator('div.grid > div', { hasText: 'Cognitive Fatigue and Economic Decision-Making' })
+      .first()
       .getByRole('button', { name: 'Enter Arena' });
     await adeptCard.click();
+
+    await expect(page.getByTestId('reading-situation-hud')).toHaveAttribute('data-scene-ready', 'true');
+    await page.getByTestId('begin-situation-btn').click();
+    // Stage 1: drag_snap cohorts
+    await dragLogicalCanvas(page, 300, 458, 470, 280);
+    await page.waitForTimeout(220);
+    await dragLogicalCanvas(page, 980, 458, 810, 280);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 2: dial_calibrate cognitive exertion (30% -> 85%)
+    await dragLogicalCanvas(page, 507, 478, 800, 478);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 3: toggle_switch rest protocol
+    await clickLogicalCanvas(page, 500, 455);
+    await clickLogicalCanvas(page, 780, 455);
+    await expect(page.getByTestId('unlock-reading-exam-btn')).toBeVisible();
+    await page.getByTestId('unlock-reading-exam-btn').click();
 
     // Q1: TFNG
     await expect(page.getByText('Trial 1 / 4')).toBeVisible();
@@ -88,7 +239,7 @@ test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
     await expect(page.getByText('Score 4/4')).toBeVisible();
   });
 
-  test('forges a custom Reading quest via CustomForgeModal and returns keyboard focus cleanly', async ({
+  test('forges a custom Reading quest via CustomForgeModal, solves Solar Microgrid Canvas stages, and returns keyboard focus cleanly', async ({
     page,
   }) => {
     await page.goto('/');
@@ -109,6 +260,25 @@ test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
     );
 
     await page.getByRole('button', { name: 'Forge Level & Enter Arena' }).click();
+
+    await expect(page.getByTestId('reading-situation-hud')).toHaveAttribute('data-scene-ready', 'true');
+    await page.getByTestId('begin-situation-btn').click();
+    // Stage 1: island mode toggle_switch
+    await clickLogicalCanvas(page, 500, 455);
+    await clickLogicalCanvas(page, 780, 455);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 2: PV -> Smart Inverter -> LFP Battery wire_connect (tests chained shared junction node)
+    await dragLogicalCanvas(page, 340, 285, 640, 285);
+    await dragLogicalCanvas(page, 640, 285, 940, 285);
+    await expect(page.getByTestId('next-situation-btn')).toBeVisible();
+    await page.getByTestId('next-situation-btn').click();
+
+    // Stage 3: 20 ms night backup dial_calibrate
+    await dragLogicalCanvas(page, 754, 478, 445, 478);
+    await expect(page.getByTestId('unlock-reading-exam-btn')).toBeVisible();
+    await page.getByTestId('unlock-reading-exam-btn').click();
 
     await expect(page.getByText('Trial 1 / 2')).toBeVisible();
     await page.getByRole('button', { name: 'TRUE', exact: true }).click();
@@ -132,6 +302,7 @@ test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
     await expect(page.getByText('Automation and Future Employment')).toBeVisible();
     await page.getByRole('button', { name: 'Enter Arena' }).first().click();
 
+    await page.getByRole('button', { name: /Viết Bài Ngay/i }).click();
     const essayBox = page.getByPlaceholder(/Type your essay response here/i);
     await essayBox.click();
     await page.keyboard.type(
@@ -165,7 +336,7 @@ test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
       'Residents organized a neighborhood park cleanup and solar lighting project that transformed community spaces.'
     );
 
-    await page.getByRole('button', { name: 'Send Turn' }).click();
+    await page.getByRole('button', { name: 'Strike Turn' }).click();
     await expect(page.getByText(/Pronunciation: Not Evaluated \(v1\)/i)).toBeVisible();
 
     await page.getByRole('button', { name: 'Finish Trial' }).click();
@@ -180,7 +351,7 @@ test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
     await page.getByRole('button', { name: 'listening', exact: true }).click();
     await page.getByRole('button', { name: 'Enter Arena' }).first().click();
 
-    await expect(page.getByText('Listening Broadcast:')).toBeVisible();
+    await expect(page.getByText('Cinematic Stage Audio')).toBeVisible();
     const playButton = page.getByRole('button', { name: 'Play Audio Broadcast' });
     await expect(playButton).toBeVisible();
     await playButton.click();
@@ -191,7 +362,7 @@ test.describe('IELTS Quest End-to-End Gameplay (Fixture Mode)', () => {
 
     // Verify MapLabel interaction works
     await expect(page.getByText('Hotspot Marker: NORTH_HALL')).toBeVisible();
-    await page.getByRole('button', { name: 'Conservation Lab' }).click();
+    await page.getByRole('button', { name: 'Conservation Lab', exact: true }).click();
     await page.getByRole('button', { name: 'Continue' }).click();
 
     await page.getByRole('button', { name: 'TRUE', exact: true }).click();

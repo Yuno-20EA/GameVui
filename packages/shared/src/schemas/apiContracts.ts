@@ -36,10 +36,14 @@ export const PublicSamplesResponseSchema = z.object({
 });
 export type PublicSamplesResponse = z.infer<typeof PublicSamplesResponseSchema>;
 
+export const WritingTaskTypeSchema = z.enum(['task1', 'task2']);
+export type WritingTaskType = z.infer<typeof WritingTaskTypeSchema>;
+
 export const GradeWritingRequestSchema = z.object({
   prompt: z.string().min(10),
   essay: z.string().min(20),
   targetBand: z.number().min(4.5).max(9.0).default(6.5),
+  taskType: WritingTaskTypeSchema.optional().default('task2'),
 });
 export type GradeWritingRequest = z.infer<typeof GradeWritingRequestSchema>;
 

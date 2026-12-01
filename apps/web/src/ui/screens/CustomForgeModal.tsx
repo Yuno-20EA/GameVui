@@ -9,6 +9,7 @@ const levelClient = createDefaultLevelClient();
 export function CustomForgeModal(): JSX.Element | null {
   const open = useGameStore((s) => s.customForgeOpen);
   const guestId = useGameStore((s) => s.guestId);
+  const apiHealth = useGameStore((s) => s.apiHealth);
   const setCustomForgeOpen = useGameStore((s) => s.setCustomForgeOpen);
   const startQuest = useGameStore((s) => s.startQuest);
 
@@ -22,6 +23,8 @@ export function CustomForgeModal(): JSX.Element | null {
   if (!open) {
     return null;
   }
+
+  const displayMode = (apiHealth?.llmMode ?? levelClient.mode).toUpperCase();
 
   const handleSubmit = async (event: SyntheticEvent): Promise<void> => {
     event.preventDefault();
@@ -47,12 +50,12 @@ export function CustomForgeModal(): JSX.Element | null {
   };
 
   return (
-    <div className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div className="pointer-events-auto fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4">
       <div className="w-full max-w-2xl rounded-2xl bg-slate-900 border border-cyan-500/40 shadow-2xl p-6 space-y-4">
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div className="flex items-center gap-2 text-cyan-300 font-bold">
             <Hammer className="w-5 h-5" />
-            <span>Custom Quest Forge ({levelClient.mode.toUpperCase()} MODE)</span>
+            <span>Custom Quest Forge ({displayMode} MODE)</span>
           </div>
           <button
             type="button"

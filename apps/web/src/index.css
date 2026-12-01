@@ -1,15 +1,22 @@
 @import "tailwindcss";
 
 @theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
   --color-hp-full: #22c55e;
   --color-hp-mid: #eab308;
   --color-hp-low: #ef4444;
   --color-evidence-match: #10b981;
   --color-evidence-clue: #f59e0b;
   --color-evidence-wrong: #f43f5e;
-  --color-codex-bg: rgba(15, 23, 42, 0.85);
+  --color-codex-bg: rgba(15, 23, 42, 0.92);
   --color-codex-border: #38bdf8;
   --color-quest-gold: #fbbf24;
+}
+
+.font-display {
+  font-family: var(--font-display);
 }
 
 .pixelated {
@@ -17,12 +24,12 @@
   image-rendering: crisp-edges;
 }
 
-/* Custom sleek scrollbar for Passage Codex */
+/* Custom sleek scrollbar for Passage Codex and Title Quest Drawer */
 .codex-scroll::-webkit-scrollbar {
   width: 6px;
 }
 .codex-scroll::-webkit-scrollbar-track {
-  background: rgba(15, 23, 42, 0.4);
+  background: rgba(15, 23, 42, 0.45);
 }
 .codex-scroll::-webkit-scrollbar-thumb {
   background: rgba(56, 189, 248, 0.35);
@@ -31,3 +38,183 @@
 .codex-scroll::-webkit-scrollbar-thumb:hover {
   background: rgba(56, 189, 248, 0.65);
 }
+
+@keyframes explainStepIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes explainArrowFlow {
+  0%, 100% {
+    opacity: 0.45;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+}
+
+@keyframes airflowSlide {
+  0% {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(-160px);
+    opacity: 0;
+  }
+}
+
+@keyframes maglevFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.04);
+  }
+}
+
+@keyframes backdropDrift {
+  0%, 100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.08) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes cloudGlide {
+  0% {
+    transform: translate3d(-6%, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(6%, 0, 0);
+    opacity: 0.22;
+  }
+}
+
+@keyframes cloudGlideReverse {
+  0% {
+    transform: translate3d(6%, 0, 0);
+    opacity: 0.16;
+  }
+  50% {
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0);
+    opacity: 0.16;
+  }
+}
+
+@keyframes moteRise {
+  0% {
+    transform: translate3d(0, 24px, 0) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.78;
+  }
+  80% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(10px, -110px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes beaconPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.15);
+  }
+}
+
+.animate-explain-step {
+  animation: explainStepIn 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-explain-arrow {
+  animation: explainArrowFlow 1.2s ease-in-out infinite;
+}
+
+.animate-airflow {
+  animation: airflowSlide 1.5s linear infinite;
+}
+
+.animate-maglev-float {
+  animation: maglevFloat 1.8s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 1.6s ease-in-out infinite;
+}
+
+.animate-backdrop-drift {
+  animation: backdropDrift 26s ease-in-out infinite;
+}
+
+.animate-cloud-glide {
+  animation: cloudGlide 20s ease-in-out infinite alternate;
+}
+
+.animate-cloud-reverse {
+  animation: cloudGlideReverse 24s ease-in-out infinite alternate;
+}
+
+.animate-mote-rise {
+  animation: moteRise 7.5s linear infinite;
+}
+
+.animate-beacon-pulse {
+  animation: beaconPulse 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-explain-step,
+  .animate-explain-arrow,
+  .animate-airflow,
+  .animate-maglev-float,
+  .animate-pulse-ring,
+  .animate-backdrop-drift,
+  .animate-cloud-glide,
+  .animate-cloud-reverse,
+  .animate-mote-rise,
+  .animate-beacon-pulse {
+    animation: none !important;
+  }
+}
+

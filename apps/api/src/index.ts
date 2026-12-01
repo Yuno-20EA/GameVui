@@ -1,6 +1,8 @@
-import { dirname, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { serve } from '@hono/node-server';
+import { serveStatic } from '@hono/node-server/serve-static';
 import { Redis } from 'ioredis';
 import {
   FixtureLlmClient,
@@ -171,9 +173,24 @@ async function bootstrap(): Promise<void> {
     rateLimiter,
   });
 
-  serve({ fetch: app.fetch, port: env.PORT }, (info) => {
+  if (process.env['NODE_ENV'] === 'production') {
+    const webDistDir = resolve(repoRoot, 'apps/web/dist');
+    if (existsSync(webDistDir)) {
+      const relRoot = relative(process.cwd(), webDistDir) || '.';
+      const relIndex = relative(process.cwd(), resolve(webDistDir, 'index.html'));
+      app.use('*', serveStatic({ root: relRoot }));
+      app.get('*', (c, next) => {
+        if (c.req.path.startsWith('/api')) {
+          return next();
+        }
+        return serveStatic({ path: relIndex })(c, next);
+      });
+    }
+  }
+
+  serve({ fetch: app.fetch, port: env.PORT, hostname: '0.0.0.0' }, (info) => {
     console.log(
-      `IELTS Quest API listening on http://localhost:${String(info.port)} [llm=${env.LLM_MODE}/${env.LLM_PROVIDER}, db=${storageKind}, cache=${cacheKind}]`
+      `IELTS Quest API listening on http://0.0.0.0:${String(info.port)} [llm=${env.LLM_MODE}/${env.LLM_PROVIDER}, db=${storageKind}, cache=${cacheKind}]`
     );
   });
 }

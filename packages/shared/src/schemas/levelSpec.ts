@@ -34,6 +34,8 @@ const BaseQuestionFields = {
   id: z.string().min(1),
   prompt: z.string().min(1),
   explanation: z.string().min(1).optional(),
+  mistakeTip: z.string().min(1).optional(),
+  visualCue: z.string().min(1).optional(),
 } as const;
 
 export const TfngQuestionInputSchema = z.object({
@@ -115,6 +117,8 @@ export const LevelSpecInputSchema = z.object({
   skill: SkillSchema,
   targetBand: z.number().min(4.5).max(9.0),
   title: z.string().min(1),
+  topicSummary: z.string().min(1).optional(),
+  writingTaskType: z.enum(['task1', 'task2']).optional(),
   sourceText: z.string().min(1),
   questions: z.array(QuestionInputSchema).min(1),
 });
@@ -125,6 +129,8 @@ export const LevelSpecSchema = z.object({
   skill: SkillSchema,
   targetBand: z.number().min(4.5).max(9.0),
   title: z.string().min(1),
+  topicSummary: z.string().min(1).optional(),
+  writingTaskType: z.enum(['task1', 'task2']).optional(),
   sourceText: z.string().min(1),
   sourceHash: z.string().length(64),
   questions: z

@@ -3,6 +3,7 @@ import {
   CURRENT_LEVEL_SPEC_SCHEMA_VERSION,
   CreateLevelResponseSchema,
   GradeWritingResponseSchema,
+  HealthResponseSchema,
   PublicSamplesResponseSchema,
   SpeakingTurnResponseSchema,
   normalizeSourceText,
@@ -10,6 +11,7 @@ import {
   type CacheTier,
   type GradeWritingRequest,
   type GradeWritingResponse,
+  type HealthResponse,
   type LevelSpec,
   type PublicSampleSummary,
   type Skill,
@@ -50,6 +52,7 @@ export interface SpeakingTurnOptions {
 
 export interface LevelClient {
   readonly mode: 'fixture' | 'live';
+  fetchHealth(): Promise<HealthResponse>;
   createCustomQuest(req: CreateCustomQuestRequest): Promise<CreateCustomQuestResult>;
   fetchPublicSamples(skill?: Skill): Promise<readonly PublicSampleSummary[]>;
   gradeWriting(req: GradeWritingRequest, guestId: string): Promise<GradeWritingResponse>;
@@ -66,6 +69,16 @@ export interface LevelClient {
  */
 export class FixtureLevelClient implements LevelClient {
   public readonly mode = 'fixture' as const;
+
+  public fetchHealth(): Promise<HealthResponse> {
+    return Promise.resolve({
+      status: 'ok',
+      llmMode: 'fixture',
+      llmProvider: 'gemini',
+      storage: 'memory',
+      cache: 'memory',
+    });
+  }
 
   public createCustomQuest(
     req: CreateCustomQuestRequest
@@ -157,7 +170,22 @@ export class FixtureLevelClient implements LevelClient {
     }
 
     const words = req.essay.trim().split(/\s+/).filter(Boolean).length;
-    const baseBand = words >= 250 ? 6.5 : words >= 120 ? 5.5 : 4.5;
+    const isTask1 = req.taskType === 'task1';
+    const baseBand = isTask1
+      ? words >= 150
+        ? 6.5
+        : words >= 85
+          ? 5.5
+          : 4.5
+      : words >= 250
+        ? 6.5
+        : words >= 120
+          ? 5.5
+          : 4.5;
+
+    const tip = isTask1
+      ? 'Include a concise Overview highlighting dominant trends and accurate figure comparisons.'
+      : 'Expand supporting examples and subordinate clauses.';
 
     return Promise.resolve({
       grade: {
@@ -170,7 +198,7 @@ export class FixtureLevelClient implements LevelClient {
           lexicalResource: baseBand,
           grammaticalRangeAndAccuracy: baseBand,
         },
-        feedback: `Fixture evaluation (${String(words)} words). Expand supporting examples and subordinate clauses to target Band ${Math.min(9.0, baseBand + 1.0).toFixed(1)}.`,
+        feedback: `Fixture ${isTask1 ? 'Task 1' : 'Task 2'} evaluation (${String(words)} words). ${tip} Target Band ${Math.min(9.0, baseBand + 1.0).toFixed(1)}.`,
       },
       model: 'fixture-writing-grader-v1',
     });
@@ -221,6 +249,24 @@ export class HttpLevelApiClient implements LevelClient {
 
   public constructor(baseUrl = '/api') {
     this.baseUrl = baseUrl;
+  }
+
+  public async fetchHealth(): Promise<HealthResponse> {
+    let response: Response;
+    try {
+      response = await fetch(`${this.baseUrl}/health`);
+    } catch {
+      throw new ClientApiError('Unable to reach IELTS Quest API.', 503, 'NETWORK_ERROR');
+    }
+    if (!response.ok) {
+      throw new ClientApiError(`Health check failed (${String(response.status)})`, response.status);
+    }
+    const payload = (await response.json().catch(() => null)) as unknown;
+    const parsed = HealthResponseSchema.safeParse(payload);
+    if (!parsed.success) {
+      throw new ClientApiError('Malformed health payload from API.', 502, 'BAD_GATEWAY');
+    }
+    return parsed.data;
   }
 
   public async createCustomQuest(
@@ -444,12 +490,12 @@ export class HttpLevelApiClient implements LevelClient {
 }
 
 export function createDefaultLevelClient(): LevelClient {
-  const useApi =
-    import.meta.env.VITE_USE_API === 'true' || import.meta.env.VITE_LLM_MODE === 'live';
-  if (useApi) {
-    return new HttpLevelApiClient();
+  const forceFixture =
+    import.meta.env.VITE_USE_API === 'false' || import.meta.env.MODE === 'test';
+  if (forceFixture) {
+    return new FixtureLevelClient();
   }
-  return new FixtureLevelClient();
+  return new HttpLevelApiClient('/api');
 }
 
 export { getValidatedBuiltInQuests };

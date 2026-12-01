@@ -71,7 +71,22 @@ export class FixtureLlmClient implements LlmClient {
 
   public gradeWriting(input: GradeWritingRequest): Promise<LlmGenerationResult> {
     const wordCount = input.essay.trim().split(/\s+/).filter(Boolean).length;
-    const baseBand = wordCount >= 250 ? 6.5 : wordCount >= 120 ? 5.5 : 4.5;
+    const isTask1 = input.taskType === 'task1';
+    const baseBand = isTask1
+      ? wordCount >= 150
+        ? 6.5
+        : wordCount >= 85
+          ? 5.5
+          : 4.5
+      : wordCount >= 250
+        ? 6.5
+        : wordCount >= 120
+          ? 5.5
+          : 4.5;
+
+    const taskTip = isTask1
+      ? 'Ensure a clear Overview summarizing key trends alongside exact data comparisons.'
+      : 'Expand supporting examples and complex clauses to strengthen your argument.';
 
     return Promise.resolve({
       rawPayload: {
@@ -84,7 +99,7 @@ export class FixtureLlmClient implements LlmClient {
           lexicalResource: baseBand,
           grammaticalRangeAndAccuracy: baseBand,
         },
-        feedback: `Fixture evaluation (${String(wordCount)} words). Expand supporting examples and complex clauses to reach Band ${Math.min(9.0, baseBand + 1.0).toFixed(1)}.`,
+        feedback: `Fixture ${isTask1 ? 'Task 1' : 'Task 2'} evaluation (${String(wordCount)} words). ${taskTip} Target Band ${Math.min(9.0, baseBand + 1.0).toFixed(1)}.`,
       },
       model: 'fixture-writing-grader-v1',
       inputTokens: 0,

@@ -3,10 +3,11 @@ import { spawn } from 'node:child_process';
 const isWindows = process.platform === 'win32';
 const npmCmd = isWindows ? 'npm.cmd' : 'npm';
 
-function launch(name, args) {
+function launch(name, args, extraEnv = {}) {
   const child = spawn(npmCmd, args, {
     stdio: 'inherit',
     shell: isWindows,
+    env: { ...process.env, ...extraEnv },
   });
 
   child.on('exit', (code) => {
@@ -19,7 +20,9 @@ function launch(name, args) {
   return child;
 }
 
-const api = launch('api', ['run', 'dev:api']);
+const api = launch('api', ['run', 'dev:api'], {
+  PORT: process.env.API_PORT || '3001',
+});
 const web = launch('web', ['run', 'dev:web']);
 
 function shutdown() {

@@ -139,6 +139,12 @@ export function validateSpec(rawSpec: unknown): ValidateSpecResult {
     skill: parsed.data.skill,
     targetBand: parsed.data.targetBand,
     title: parsed.data.title,
+    ...(parsed.data.topicSummary !== undefined
+      ? { topicSummary: parsed.data.topicSummary }
+      : {}),
+    ...(parsed.data.writingTaskType !== undefined
+      ? { writingTaskType: parsed.data.writingTaskType }
+      : {}),
     sourceText: normalizedSource,
     sourceHash,
     questions: anchoredQuestions,
